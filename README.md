@@ -1,7 +1,7 @@
 # Stratégie GEO : se faire recommander par les assistants IA
 
-**Démo en ligne : https://chaimaaatahiri1-123.github.io/demo-geo-ia/**
-**Outil de mesure GEO Radar : https://chaimaaatahiri1-123.github.io/demo-geo-ia/GEO_Radar.html**
+**Démo en ligne : https://chaimaa-tahiri.github.io/demo-geo-ia/**
+**Outil de mesure GEO Radar : https://chaimaa-tahiri.github.io/demo-geo-ia/GEO_Radar.html**
 
 Le GEO (Generative Engine Optimization) consiste à faire en sorte qu'une marque soit citée, et citée avec des informations justes, quand un client pose sa question à ChatGPT, Perplexity, Gemini ou à la réponse IA de Google. Ce projet personnel l'applique à NOVADENT, une marque fictive d'hygiène bucco-dentaire.
 
@@ -39,4 +39,4 @@ Deux pages HTML, CSS et JavaScript, sans dépendance ni serveur.
 
 ---
 
-Réalisé par **Chaimaa Tahiri**, étudiante en MSc Management, conseil en transformation digitale et IA (INSEEC Business School) · [LinkedIn](https://www.linkedin.com/in/chaimaa-tahiri) · Autres démos : [service client augmenté par l'IA](https://chaimaaatahiri1-123.github.io/demo-sav-ia/) · [cadrage de cas d'usage IA](https://chaimaaatahiri1-123.github.io/demo-cadrage-ia/) · [Smart Compta](https://chaimaaatahiri1-123.github.io/demo-compta-ia/) · [chatbot de service client](https://chaimaaatahiri1-123.github.io/demo-chatbot-ia/) · [Pipeline Pilot](https://chaimaaatahiri1-123.github.io/demo-pipeline-ia/) · [Prépa RDV & ROI](https://chaimaaatahiri1-123.github.io/demo-rdv-roi-ia/)
+Réalisé par **Chaimaa Tahiri**, étudiante en MSc Management, conseil en transformation digitale et IA (INSEEC Business School) · [LinkedIn](https://www.linkedin.com/in/chaimaa-tahiri) · Autres démos : [service client augmenté par l'IA](https://chaimaa-tahiri.github.io/demo-sav-ia/) · [cadrage de cas d'usage IA](https://chaimaa-tahiri.github.io/demo-cadrage-ia/) · [Smart Compta](https://chaimaa-tahiri.github.io/demo-compta-ia/) · [chatbot de service client](https://chaimaa-tahiri.github.io/demo-chatbot-ia/) · [Pipeline Pilot](https://chaimaa-tahiri.github.io/demo-pipeline-ia/) · [Prépa RDV & ROI](https://chaimaa-tahiri.github.io/demo-rdv-roi-ia/)
