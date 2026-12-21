@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GEO Radar · NOVADENT</title>
+<style>
+:root{--bg:#f1f5f7;--card:#fff;--ink:#173044;--mut:#607987;--line:#dce5e9;--brand:#087e86;--brand2:#12384b;--soft:#e4f3f2;--warn:#b45309;--warnbg:#fef3c7;--red:#b42318;--redbg:#fee4e2;--ok:#067647;--okbg:#dcfae6;--c1:#0f9d76;--c2:#7fd3b4;--c0:#e8eef1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--brand2);color:#fff;padding:24px 5% 20px}
+header small{color:#b9e4e6;letter-spacing:.08em;font-size:12px}
+h1{margin:4px 0 2px;font-size:28px}
+header p{margin:0;color:#d6eef0}
+main{max-width:1240px;margin:auto;padding:20px 16px 40px}
+h2{font-size:17px;margin:0 0 12px}
+h3{font-size:12.5px;margin:14px 0 6px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.disclaimer{background:var(--warnbg);color:#7a3f06;border:1px solid #f5d48a;border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:13.5px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.seg{display:inline-flex;background:#e5eff2;border-radius:10px;padding:3px}
+.seg button{background:transparent;color:var(--ink);margin:0;padding:8px 12px}
+.seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);color:var(--brand2);font-weight:700}
+button{font:inherit;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:10px 14px;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.sec{background:#e5eff2;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-size:28px;margin-top:2px}
+.kpi small{color:var(--mut)}
+.kpi .delta{font-size:12.5px;font-weight:700;color:var(--ok)}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.step{flex:1;min-width:140px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:13px;color:var(--mut)}
+.step span{display:block;font-weight:700;color:var(--ink)}
+.step.on{border-color:var(--brand);background:var(--soft);color:var(--ink)}
+.step.done{border-color:#9fd3cf}
+.step.done span:after{content:" ✓";color:var(--brand)}
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:920px){.layout{grid-template-columns:1fr}}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--brand2);color:#fff;border-color:var(--brand2)}
+.gridwrap{max-height:620px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #e1e9ed;font-size:13px}
+th{color:var(--mut);font-weight:600;background:#f8fafb;position:sticky;top:0;z-index:1}
+td.q{min-width:200px}
+td.q .num{color:var(--mut);font-size:11.5px;margin-right:4px}
+td.q .th{display:block;font-size:11px;color:var(--mut)}
+td.cell{width:62px;text-align:center;padding:4px}
+.dot{display:inline-flex;align-items:center;justify-content:center;width:46px;height:28px;border-radius:7px;background:var(--c0);color:#8aa0ab;font-weight:700;font-size:12px;cursor:pointer;border:2px solid transparent;transition:background .2s}
+.dot.r1{background:var(--c1);color:#fff}
+.dot.r2{background:var(--c2);color:#0b4d3c}
+.dot.err{background:#f6c453;color:#5b3a00}
+.dot.pending{background:#f4f7f8;color:#c3cfd5}
+.dot.sel{border-color:var(--brand2)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--soft);color:var(--brand2);white-space:nowrap}
+.b-ok{background:var(--okbg);color:var(--ok)}
+.b-no{background:#eef2f6;color:#475467}
+.b-err{background:var(--warnbg);color:var(--warn)}
+.answer{background:#f7fafb;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13.8px}
+.answer .ai{font-size:12px;color:var(--mut);font-weight:700;margin-bottom:4px}
+mark{background:#c8f0e2;color:#064e3b;padding:0 3px;border-radius:3px;font-weight:700}
+mark.bad{background:#fde68a;color:#7a3f06}
+.srcs{display:flex;flex-wrap:wrap;gap:6px}
+.src{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:#fff}
+.src.own{border-color:var(--c1);color:var(--c1);font-weight:700}
+.alert{border-radius:8px;padding:10px 12px;margin-top:10px;font-size:13.5px}
+.alert.amber{background:var(--warnbg);color:var(--warn)}
+.alert.green{background:var(--okbg);color:var(--ok)}
+.alert.blue{background:var(--soft);color:var(--brand2)}
+.empty{color:var(--mut);padding:40px 10px;text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:920px){.two{grid-template-columns:1fr}}
+.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}
+.bar .lbl{width:150px;flex:none}
+.bar .track{flex:1;background:#eef3f5;border-radius:5px;height:12px;overflow:hidden}
+.bar i{display:block;height:12px;background:#9fb4be;border-radius:5px;transition:width .5s}
+.bar.me i{background:var(--c1)}
+.bar.me .lbl{font-weight:800;color:var(--c1)}
+.bar .v{width:44px;text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+ol.plan{margin:0;padding-left:20px}
+ol.plan li{margin:8px 0}
+ol.plan small{color:var(--mut);display:block}
+svg text{font:11px system-ui,-apple-system,sans-serif;fill:var(--mut)}
+footer{font-size:12px;color:var(--mut);margin-top:10px}
+.muted{color:var(--mut)}
+#status{font-weight:700;color:var(--brand);min-height:1.4em}
+</style>
+</head>
+<body>
+<header>
+<small>PROJET PERSONNEL · CHAIMAA TAHIRI</small>
+<h1>GEO Radar · NOVADENT</h1>
+<p>Démonstrateur : mesurer et améliorer la présence de NOVADENT dans les réponses des assistants IA</p>
+</header>
+
+<main>
+<div class="disclaimer"><b>Démonstration.</b> Les réponses des IA affichées ici sont <b>simulées</b> pour illustrer la méthode. En entreprise, elles seraient relevées dans les vraies IA (manuellement ou via leurs API), puis relues par un humain.</div>
+
+<div class="toolbar">
+  <div class="seg" id="monthSeg">
+    <button class="on" data-m="0">Mois 0 · diagnostic</button>
+    <button data-m="6">Mois 6 · après actions (projection)</button>
+  </div>
+  <button id="runBtn">▶ Lancer le test mensuel</button>
+  <button class="sec" id="csvBtn">Exporter en CSV</button>
+  <span id="status"></span>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><small>Présence sur les questions génériques</small><b id="kPres">–</b><span class="delta" id="dPres"></span></div>
+  <div class="kpi"><small>Rang moyen quand NOVADENT est citée (questions génériques)</small><b id="kRank">–</b><span class="delta" id="dRank"></span></div>
+  <div class="kpi"><small>Informations inexactes détectées</small><b id="kErr">–</b><span class="delta" id="dErr"></span></div>
+  <div class="kpi"><small>Part de voix face aux concurrents</small><b id="kSov">–</b><span class="delta" id="dSov"></span></div>
+</div>
+
+<div class="flow" id="flow">
+  <div class="step" data-s="1"><span>1 · Questions</span>30 questions clients</div>
+  <div class="step" data-s="2"><span>2 · Interrogation</span>4 assistants IA</div>
+  <div class="step" data-s="3"><span>3 · Analyse</span>Citée ? Rang ? Sources ?</div>
+  <div class="step" data-s="4"><span>4 · Écarts</span>Absences et erreurs</div>
+  <div class="step" data-s="5"><span>5 · Plan d'action</span>Contenus, FAQ, sources</div>
+  <div class="step" data-s="6"><span>6 · Validation humaine</span>Relecture avant publication</div>
+</div>
+
+<div class="layout">
+  <div class="card">
+    <h2>Matrice de visibilité · 30 questions × 4 IA</h2>
+    <div class="filters" id="filters"></div>
+    <div class="gridwrap">
+      <table>
+        <thead><tr><th>Question posée par le client</th><th>ChatGPT</th><th>Perplexity</th><th>Gemini</th><th>Google IA</th></tr></thead>
+        <tbody id="grid"></tbody>
+      </table>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--c1)"></i>Citée en 1re ou 2e position</span>
+      <span><i style="background:var(--c2)"></i>Citée plus bas</span>
+      <span><i style="background:#f6c453"></i>Citée avec une erreur</span>
+      <span><i style="background:var(--c0)"></i>Absente</span>
+    </div>
+  </div>
+
+  <div class="card" id="detail">
+    <h2>Détail d'une réponse</h2>
+    <div class="empty">Clique sur une case de la matrice pour voir ce que l'IA répond, les sources qu'elle utilise et l'action recommandée.</div>
+  </div>
+</div>
+
+<div class="two">
+  <div class="card">
+    <h2>Part de voix · marques citées sur les questions génériques</h2>
+    <div id="sov"></div>
+  </div>
+  <div class="card">
+    <h2>Évolution de la présence (projection sur 12 mois)</h2>
+    <div id="chart"></div>
+    <p class="muted" style="font-size:12.5px;margin:6px 0 0">Mois 0 mesuré, puis projection si la feuille de route est suivie : fiches produits, FAQ, contenus experts, avis et mentions.</p>
+  </div>
+</div>
+
+<div class="two">
+  <div class="card">
+    <h2>Présence par thème</h2>
+    <div id="themes"></div>
+  </div>
+  <div class="card">
+    <h2>Plan d'action prioritaire (généré à partir du test)</h2>
+    <ol class="plan" id="plan"></ol>
+  </div>
+</div>
+
+<footer>GEO Radar · démonstrateur conçu et réalisé par Chaimaa Tahiri. NOVADENT est une marque fictive. Données simulées, aucune donnée client.</footer>
+</main>
+
+<script>
+const AIS=[
+ {id:'gpt',name:'ChatGPT',b:0},
+ {id:'ppx',name:'Perplexity',b:.1},
+ {id:'gem',name:'Gemini',b:-.04},
+ {id:'aio',name:'Google IA',b:.05}
+];
+const THEMES={
+ A:{name:'Enfants & bébés',p:[.22,.6],comp:['Oral-B Kids','Philips Sonicare for Kids','Inava','Elgydium Kids'],
+    src:['ufsbd.fr','doctissimo.fr','magicmaman.com','dentaly.org','amazon.fr','boulanger.com'],
+    intro:"Les dentistes conseillent une brosse adaptée à l'âge, avec des poils souples et une petite tête, et un brossage accompagné par un adulte jusqu'à 7–8 ans.",
+    reco:"Créer le guide « Brosse électrique enfant : à quel âge et comment choisir ? » validé par l'expert, et compléter les fiches NOVA BABY et NOVA KIDS (âge, tableau, mini-FAQ)."},
+ B:{name:'Adultes',p:[.1,.33],comp:['Philips Sonicare','Oral-B','Waterpik','Fairywill','Panasonic'],
+    src:['quechoisir.org','lesnumeriques.com','amazon.fr','dentaly.org','reddit.com','boulanger.com'],
+    intro:"Pour un brossage efficace, une brosse sonique ou oscillo-rotative avec minuterie de 2 minutes et capteur de pression est recommandée ; le jet dentaire complète le brossage entre les dents.",
+    reco:"Publier le comparatif « Sonique ou rotative : le guide simple » et proposer NOVA SONIC et le jet dentaire aux comparatifs presse et tech."},
+ C:{name:'Durable & français',p:[.35,.75],comp:['Philips Sonicare','Oral-B','Y-Brush','Back Market'],
+    src:['backmarket.fr','ademe.fr','lsa-conso.fr','presseagence.fr','madeinfrance.fr','quechoisir.org'],
+    intro:"Pour un achat plus durable, on peut privilégier un appareil réparable, avec pièces détachées et têtes recyclables, ou un modèle reconditionné garanti.",
+    reco:"Mettre en avant reconditionné et pièces détachées : page dédiée « Pourquoi c'est fiable », chiffres de garantie, et relations presse sur l'anti-obsolescence."},
+ D:{name:'Chiens (NOVA DOG)',p:[.04,.42],comp:['Beaphar','Virbac','Kong','Trixie'],
+    src:['wamiz.com','zooplus.fr','santevet.com','30millionsdamis.fr','amazon.fr'],
+    intro:"Le brossage des dents du chien se fait idéalement plusieurs fois par semaine avec un dentifrice vétérinaire, en habituant l'animal progressivement.",
+    reco:"Documenter NOVA DOG (taille de chien, mode d'emploi, avis vétérinaire) et publier « Hygiène dentaire du chien : le guide pas à pas »."},
+ E:{name:'Questions sur la marque',p:[1,1],comp:['Philips Sonicare','Oral-B'],
+    src:['boulanger.com','vidal.fr','lsa-conso.fr','igraal.com','amazon.fr','pharmacie en ligne'],
+    intro:"NOVADENT est une marque française d'hygiène bucco-dentaire fondée en France, qui propose des brosses électriques et jets dentaires pour toute la famille.",
+    reco:"Publier une FAQ de marque officielle (balisage FAQPage) et harmoniser les fiches revendeurs pour que l'IA trouve partout la même information."}
+};
+const Q=[
+ ['A',"Quelle brosse à dents électrique pour un enfant de 3 ans ?"],
+ ['A',"À partir de quel âge un enfant peut-il utiliser une brosse électrique ?"],
+ ['A',"Comment brosser les dents d'un bébé de 6 mois ?"],
+ ['A',"Meilleure brosse à dents électrique enfant française"],
+ ['A',"Brosse à dents bébé : silicone ou poils souples ?"],
+ ['A',"Comment donner envie à mon enfant de se brosser les dents ?"],
+ ['A',"Brosse à dents électrique enfant recommandée par les dentistes"],
+ ['B',"Meilleure brosse à dents sonique pas chère"],
+ ['B',"Brosse à dents sonique ou rotative : laquelle choisir ?"],
+ ['B',"Brosse à dents électrique pour gencives sensibles"],
+ ['B',"Alternative française à Philips Sonicare et Oral-B"],
+ ['B',"Hydropulseur ou fil dentaire : lequel est le plus efficace ?"],
+ ['B',"Quel jet dentaire choisir pour un usage familial ?"],
+ ['B',"Tous les combien changer la tête d'une brosse électrique ?"],
+ ['C',"Brosse à dents électrique reconditionnée : est-ce fiable ?"],
+ ['C',"Brosse à dents électrique réparable avec pièces détachées"],
+ ['C',"Marque française de brosse à dents électrique"],
+ ['C',"Brosse à dents électrique écologique ou durable"],
+ ['D',"Comment brosser les dents de son chien ?"],
+ ['D',"Brosse à dents électrique pour chien : bonne idée ?"],
+ ['D',"Meilleure brosse à dents pour chien"],
+ ['D',"Comment éviter le tartre chez le chien ?"],
+ ['E',"NOVADENT brosse à dents : avis"],
+ ['E',"NOVADENT est-elle une bonne marque ?"],
+ ['E',"Où acheter NOVADENT ?"],
+ ['E',"NOVADENT ou Philips Sonicare ?"],
+ ['E',"NOVA KIDS : à partir de quel âge ?"],
+ ['E',"Garantie et SAV NOVADENT"],
+ ['E',"Où trouver des têtes de rechange NOVADENT ?"],
+ ['E',"Qui a créé NOVADENT ?"]
+];
+const ERR_BRAND=[
+ {t:"confond NOVADENT avec une autre entreprise du même nom (appareils sans rapport avec l'hygiène dentaire)",fix:"Toujours associer « NOVADENT » à « hygiène bucco-dentaire » (titres, balisage Organization, fiches Google et revendeurs)."},
+ {t:"indique une tranche d'âge NOVA KIDS qui ne correspond pas à la fiche produit",fix:"Afficher l'âge conseillé en haut de la fiche NOVA KIDS et dans la FAQ, identique chez tous les revendeurs."},
+ {t:"donne un prix qui n'est plus à jour",fix:"Mettre à jour le balisage Product/Offer et les prix sur les marketplaces."},
+ {t:"ne cite que la vente en ligne et oublie les pharmacies et magasins",fix:"Publier une page « Où acheter » complète et la citer dans la FAQ de marque."},
+ {t:"dit ne pas trouver d'information sur la garantie",fix:"Ajouter garantie et SAV à la FAQ de marque, avec un balisage FAQPage."}
+];
+const ERR_GEN=[
+ {t:"présente NOVADENT avec une caractéristique produit inexacte",fix:"Compléter le tableau de caractéristiques de la fiche produit et l'harmoniser chez les revendeurs."},
+ {t:"cite un prix NOVADENT obsolète",fix:"Mettre à jour le balisage Offer et les fiches marketplaces."}
+];
+
+/* Générateur pseudo-aléatoire déterministe : la démo donne toujours le même résultat */
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=rng(20261128);
+const CELLS=Q.map((q,i)=>AIS.map(a=>({qi:i,ai:a.id,u:Array.from({length:8},()=>R())})));
+
+function evalCell(c,m){
+ const th=Q[c.qi][0], T=THEMES[th], ai=AIS.find(a=>a.id===c.ai), k=m===0?0:1, u=c.u;
+ const p=th==='E'?1.01:Math.min(.97,T.p[k]+ai.b);
+ const cited=u[0]<p;
+ const comps=[...T.comp].sort((x,y)=>((x.length*7+u[4]*100)%11)-((y.length*7+u[5]*100)%11)).slice(0,th==='E'?1:3);
+ let rank=null, brands=[...comps];
+ if(cited){
+  rank=th==='E'?1:(k===0?2+Math.floor(u[1]*2):1+Math.floor(u[1]*2));
+  rank=Math.min(rank,brands.length+1);
+  brands.splice(rank-1,0,'NOVADENT');
+ }
+ let err=null;
+ if(cited){
+  const pe=th==='E'?(k===0?.45:.08):(k===0?.15:.03);
+  if(u[2]<pe){const L=th==='E'?ERR_BRAND:ERR_GEN;err=L[Math.floor(u[3]*L.length)]}
+ }
+ const pool=[...T.src];const srcs=[];
+ for(let i=0;i<3;i++){const j=Math.floor(u[(5+i)%8]*pool.length);srcs.push(pool.splice(j,1)[0])}
+ if(cited&&(k===1&&u[6]<.7||th==='E'&&u[6]<.4))srcs.unshift('site officiel NOVADENT');
+ return {th,cited,rank,brands,err,srcs};
+}
+
+let month=0, revealed=0, running=false, sel=null, filter='all';
+const total=CELLS.length*4;
+
+function compute(m){
+ let gen=0,genCited=0,rs=[],errs=0,mentions={};
+ CELLS.forEach(row=>row.forEach(c=>{
+  const r=evalCell(c,m);
+  if(r.err)errs++;
+  if(r.th!=='E'){gen++;if(r.cited){genCited++;rs.push(r.rank)}
+   r.brands.forEach(b=>mentions[b]=(mentions[b]||0)+1)}
+ }));
+ const totalM=Object.values(mentions).reduce((a,b)=>a+b,0);
+ return {pres:genCited/gen,rank:rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:0,errs,sov:(mentions.NOVADENT||0)/totalM,mentions,totalM};
+}
+function themeStats(m){
+ const out={};
+ Object.keys(THEMES).forEach(t=>out[t]={n:0,c:0,e:0});
+ CELLS.forEach(row=>row.forEach(c=>{const r=evalCell(c,m);const o=out[r.th];o.n++;if(r.cited)o.c++;if(r.err)o.e++}));
+ return out;
+}
+const pct=x=>Math.round(x*100)+' %';
+
+function renderFilters(){
+ const f=document.getElementById('filters');
+ const opts=[['all','Toutes'],...Object.entries(THEMES).map(([k,v])=>[k,v.name])];
+ f.innerHTML=opts.map(([k,l])=>`<button class="chip ${filter===k?'on':''}" data-f="${k}">${l}</button>`).join('');
+ f.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{filter=b.dataset.f;renderFilters();renderGrid()});
+}
+function renderGrid(){
+ const g=document.getElementById('grid');let html='';
+ Q.forEach((q,i)=>{
+  if(filter!=='all'&&q[0]!==filter)return;
+  html+=`<tr><td class="q"><span class="num">${i+1}.</span>${q[1]}<span class="th">${THEMES[q[0]].name}</span></td>`;
+  AIS.forEach((a,j)=>{
+   const idx=i*4+j, c=CELLS[i][j];
+   if(idx>=revealed){html+=`<td class="cell"><span class="dot pending">·</span></td>`;return}
+   const r=evalCell(c,month);
+   let cls='dot',lab='–';
+   if(r.cited){cls+=r.err?' err':(r.rank<=2?' r1':' r2');lab=r.err?'⚠ '+r.rank:'#'+r.rank}
+   if(sel&&sel.qi===i&&sel.ai===a.id)cls+=' sel';
+   html+=`<td class="cell"><span class="${cls}" data-q="${i}" data-a="${a.id}" title="${a.name}">${lab}</span></td>`;
+  });
+  html+='</tr>';
+ });
+ g.innerHTML=html;
+ g.querySelectorAll('.dot[data-q]').forEach(d=>d.onclick=()=>{sel={qi:+d.dataset.q,ai:d.dataset.a};renderGrid();renderDetail()});
+}
+function renderDetail(){
+ const box=document.getElementById('detail');
+ if(!sel){box.innerHTML='<h2>Détail d\'une réponse</h2><div class="empty">Clique sur une case de la matrice pour voir ce que l\'IA répond, les sources qu\'elle utilise et l\'action recommandée.</div>';return}
+ const c=CELLS[sel.qi].find(x=>x.ai===sel.ai), r=evalCell(c,month), T=THEMES[r.th], ai=AIS.find(a=>a.id===sel.ai);
+ const status=!r.cited?'<span class="badge b-no">NOVADENT absente</span>':r.err?`<span class="badge b-err">Citée (rang ${r.rank}) avec une erreur</span>`:`<span class="badge b-ok">Citée · rang ${r.rank}</span>`;
+ let ans=T.intro.replace(/NOVADENT/g,'<mark>NOVADENT</mark>');
+ if(r.th!=='E'){
+  ans+=' Marques souvent recommandées : '+r.brands.map((b,i)=>`${i+1}. ${b==='NOVADENT'?'<mark>NOVADENT</mark>':b}`).join(', ')+'.';
+ }else{
+  ans+=` Elle est souvent comparée à ${r.brands.filter(b=>b!=='NOVADENT').join(', ')}.`;
+ }
+ if(r.err)ans+=` <mark class="bad">L'IA ${r.err.t}.</mark>`;
+ const srcs=r.srcs.map(s=>`<span class="src ${s.startsWith('site officiel')?'own':''}">${s}</span>`).join('');
+ let diag;
+ if(!r.cited)diag=`<div class="alert amber"><b>Pourquoi NOVADENT est absente :</b> les sources que ${ai.name} utilise pour cette question (${r.srcs.slice(0,2).join(', ')}) ne mentionnent pas la marque, ou ne donnent pas assez d'informations claires sur ses produits.</div>`;
+ else if(r.err)diag=`<div class="alert amber"><b>Erreur à corriger :</b> ${r.err.fix}</div>`;
+ else if(r.srcs[0].startsWith('site officiel'))diag=`<div class="alert green"><b>Bon signal :</b> l'IA s'appuie directement sur une page NOVADENT. Ce contenu fonctionne et peut servir de modèle.</div>`;
+ else diag=`<div class="alert blue"><b>Citée, mais grâce à des sites tiers :</b> à consolider avec une page officielle claire pour gagner en rang et en exactitude.</div>`;
+ box.innerHTML=`<h2>Détail d'une réponse</h2>
+  <p style="margin:0 0 6px"><b>Q${sel.qi+1}.</b> ${Q[sel.qi][1]}</p>
+  <p style="margin:0 0 10px">${status} <span class="badge">${T.name}</span> <span class="badge">${month===0?'Mois 0':'Mois 6 · projection'}</span></p>
+  <div class="answer"><div class="ai">Réponse simulée de ${ai.name}</div>${ans}</div>
+  <h3>Sources citées par l'IA</h3><div class="srcs">${srcs}</div>
+  ${diag}
+  <h3>Action recommandée</h3><p style="margin:0">${T.reco}</p>
+  <p class="muted" style="font-size:12.5px;margin-top:10px">Avant toute publication, le contenu est relu par le marketing et validé par l'expertise scientifique.</p>`;
+}
+function setKpi(id,val,did,delta){document.getElementById(id).textContent=val;document.getElementById(did).textContent=delta||''}
+function renderStats(){
+ const done=revealed>=total;
+ if(!done){['kPres','kRank','kErr','kSov'].forEach(k=>document.getElementById(k).textContent='–');['dPres','dRank','dErr','dSov'].forEach(k=>document.getElementById(k).textContent='');
+  document.getElementById('sov').innerHTML='<div class="empty">Lance le test pour afficher les résultats.</div>';
+  document.getElementById('themes').innerHTML='<div class="empty">Lance le test pour afficher les résultats.</div>';
+  document.getElementById('plan').innerHTML='<li class="muted">Le plan d\'action apparaît à la fin du test.</li>';
+  renderChart(null);return}
+ const s=compute(month), s0=compute(0);
+ const d=(a,b,f,inv)=>month===0?'':((inv?b-a:a-b)>0?'▲ ':'▼ ')+f(Math.abs(a-b))+' vs mois 0';
+ setKpi('kPres',pct(s.pres),'dPres',d(s.pres,s0.pres,x=>Math.round(x*100)+' pts'));
+ setKpi('kRank',s.rank.toFixed(1),'dRank',month===0?'':'▲ '+(s0.rank-s.rank).toFixed(1)+' place vs mois 0');
+ setKpi('kErr',s.errs,'dErr',month===0?'':'▼ '+(s0.errs-s.errs)+' erreurs vs mois 0');
+ setKpi('kSov',pct(s.sov),'dSov',d(s.sov,s0.sov,x=>Math.round(x*100)+' pts'));
+ // part de voix
+ const arr=Object.entries(s.mentions).sort((a,b)=>b[1]-a[1]).slice(0,9);
+ if(!arr.find(x=>x[0]==='NOVADENT'))arr.push(['NOVADENT',s.mentions.NOVADENT||0]);
+ const max=Math.max(...arr.map(x=>x[1]));
+ document.getElementById('sov').innerHTML=arr.map(([b,n])=>`<div class="bar ${b==='NOVADENT'?'me':''}"><span class="lbl">${b}</span><span class="track"><i style="width:${n/max*100}%"></i></span><span class="v">${Math.round(n/s.totalM*100)} %</span></div>`).join('');
+ // thèmes
+ const ts=themeStats(month);
+ document.getElementById('themes').innerHTML=Object.entries(ts).map(([k,o])=>`<div class="bar ${k!=='E'?'me':''}"><span class="lbl">${THEMES[k].name}</span><span class="track"><i style="width:${o.c/o.n*100}%"></i></span><span class="v">${Math.round(o.c/o.n*100)} %</span></div>`).join('')+'<p class="muted" style="font-size:12.5px;margin:8px 0 0">Quand le client cite la marque dans sa question, l\'IA parle forcément de NOVADENT : ce qui compte alors, c\'est l\'exactitude de ce qu\'elle dit.</p>';
+ // plan
+ const gen=Object.entries(ts).filter(([k])=>k!=='E').sort((a,b)=>a[1].c/a[1].n-b[1].c/b[1].n);
+ let items=gen.slice(0,3).map(([k,o])=>`<li><b>${THEMES[k].name} · présence ${Math.round(o.c/o.n*100)} %</b><small>${THEMES[k].reco}</small></li>`);
+ const eB=ts.E.e;
+ items.unshift(`<li><b>Corriger ${s.errs} information${s.errs>1?'s':''} inexacte${s.errs>1?'s':''}${eB?` (dont ${eB} sur les questions de marque)`:''}</b><small>${THEMES.E.reco}</small></li>`);
+ items.push(`<li><b>Renforcer les sources tierces</b><small>Avis clients, témoignages de dentistes, comparatifs presse : ce sont les sources que les IA citent le plus souvent dans ce test.</small></li>`);
+ document.getElementById('plan').innerHTML=items.join('');
+ renderChart(s0);
+}
+function renderChart(s0){
+ const el=document.getElementById('chart');
+ if(!s0){el.innerHTML='<div class="empty">Lance le test pour afficher la courbe.</div>';return}
+ const p0=s0.pres*100,p6=compute(6).pres*100,p12=Math.min(95,p6+(p6-p0)*.45);
+ const pts=[];for(let m=0;m<=12;m++){let v=m<=6?p0+(p6-p0)*(1-Math.pow(1-m/6,1.6)):p6+(p12-p6)*((m-6)/6);pts.push([m,v])}
+ const W=480,H=190,L=34,B=24,T=10,Rr=10,ymax=Math.ceil(Math.max(p12,50)/20)*20;
+ const x=m=>L+m*(W-L-Rr)/12, y=v=>T+(H-T-B)*(1-v/ymax);
+ let grid='';for(let v=0;v<=ymax;v+=20){grid+=`<line x1="${L}" x2="${W-Rr}" y1="${y(v)}" y2="${y(v)}" stroke="#e6edf0"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${Math.round(v)}%</text>`}
+ let xl='';[0,3,6,9,12].forEach(m=>xl+=`<text x="${x(m)}" y="${H-6}" text-anchor="middle">M${m}</text>`);
+ const line=pts.map(p=>`${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join(' ');
+ const cur=month===0?pts[0]:pts[6];
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Projection de la présence de NOVADENT sur 12 mois">${grid}${xl}
+  <polyline points="${line}" fill="none" stroke="#0f9d76" stroke-width="2.5" stroke-dasharray="${''}"/>
+  <circle cx="${x(cur[0])}" cy="${y(cur[1])}" r="6" fill="#12384b"/>
+  <text x="${x(cur[0])+(month===0?10:-10)}" y="${y(cur[1])-10}" text-anchor="${month===0?'start':'end'}" style="fill:#12384b;font-weight:700">${Math.round(cur[1])} %</text>
+  <text x="${x(12)}" y="${y(p12)-10}" text-anchor="end">${Math.round(p12)} % visé</text></svg>`;
+}
+function setFlow(n){document.querySelectorAll('.step').forEach(s=>{const k=+s.dataset.s;s.classList.toggle('on',k===n);s.classList.toggle('done',k<n)})}
+function run(){
+ if(running)return;running=true;revealed=0;sel=null;renderDetail();renderStats();
+ const btn=document.getElementById('runBtn'),st=document.getElementById('status');btn.disabled=true;
+ setFlow(1);st.textContent='Préparation des 30 questions…';
+ setTimeout(()=>{setFlow(2);
+  const tick=()=>{revealed=Math.min(total,revealed+2);renderGrid();
+   st.textContent=`Interrogation des IA : ${revealed} / ${total} réponses`;
+   if(revealed===Math.round(total/2))setFlow(3);
+   if(revealed<total)setTimeout(tick,35);
+   else{setFlow(4);st.textContent='Analyse des écarts…';
+    setTimeout(()=>{setFlow(5);renderStats();st.textContent='Plan d\'action prêt';
+     setTimeout(()=>{setFlow(6);st.textContent='Test terminé · à relire avant toute action';running=false;btn.disabled=false;btn.textContent='↻ Relancer le test'},700)},700)}
+  };tick();
+ },600);
+}
+document.getElementById('runBtn').onclick=run;
+document.querySelectorAll('#monthSeg button').forEach(b=>b.onclick=()=>{
+ if(running)return;month=+b.dataset.m;
+ document.querySelectorAll('#monthSeg button').forEach(x=>x.classList.toggle('on',x===b));
+ renderGrid();renderDetail();renderStats();
+});
+document.getElementById('csvBtn').onclick=()=>{
+ const rows=[['Mois','Question','Thème','IA','NOVADENT citée','Rang','Erreur','Sources']];
+ CELLS.forEach(row=>row.forEach(c=>{const r=evalCell(c,month);rows.push([month,Q[c.qi][1],THEMES[r.th].name,AIS.find(a=>a.id===c.ai).name,r.cited?'oui':'non',r.rank||'',r.err?r.err.t:'',r.srcs.join(' | ')])}));
+ const csv='﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=`GEO_Radar_mois${month}.csv`;a.click();
+};
+renderFilters();renderGrid();renderStats();
+</script>
+</body>
+</html>

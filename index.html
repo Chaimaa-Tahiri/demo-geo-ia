@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stratégie GEO · NOVADENT</title>
+<style>
+:root{--bg:#f1f5f7;--card:#fff;--ink:#173044;--mut:#607987;--line:#dce5e9;--brand:#087e86;--brand2:#12384b;--soft:#e4f3f2;--warn:#b45309;--warnbg:#fef3c7;--red:#b42318;--redbg:#fee4e2;--ok:#067647;--okbg:#dcfae6;--c1:#0f9d76}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--brand2);color:#fff;padding:20px 5% 0}
+header small{color:#b9e4e6;letter-spacing:.08em;font-size:12px}
+h1{margin:4px 0 2px;font-size:26px}
+header p{margin:0 0 14px;color:#d6eef0}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav button{background:transparent;color:#b9d6dd;border:0;border-bottom:3px solid transparent;padding:10px 12px;font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap}
+nav button.on{color:#fff;border-bottom-color:#5fd3b5;font-weight:700}
+nav button .n{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:rgba(255,255,255,.12);font-size:11.5px;margin-right:6px}
+nav button.on .n{background:#5fd3b5;color:var(--brand2)}
+main{max-width:1180px;margin:auto;padding:22px 16px 90px}
+.slide{display:none;animation:fade .35s}
+.slide.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:24px;margin:0 0 4px}
+.lead{color:var(--mut);margin:0 0 18px;font-size:15.5px}
+h3{font-size:12.5px;margin:16px 0 8px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.grid2,.grid3,.grid4{grid-template-columns:minmax(0,1fr)}}
+button.btn{font:inherit;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:10px 14px;cursor:pointer}
+button.btn.sec{background:#e5eff2;color:var(--ink)}
+a.btn{display:inline-block;text-decoration:none;background:var(--brand);color:#fff;border-radius:8px;padding:10px 14px}
+.disclaimer{background:var(--warnbg);color:#7a3f06;border:1px solid #f5d48a;border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:16px}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--soft);color:var(--brand2);white-space:nowrap}
+.b-ok{background:var(--okbg);color:var(--ok)}.b-no{background:#eef2f6;color:#475467}.b-warn{background:var(--warnbg);color:var(--warn)}.b-red{background:var(--redbg);color:var(--red)}
+.tbd{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:#eef2f6;color:#667085;border:1px dashed #b8c4cc}
+mark{background:#c8f0e2;color:#064e3b;padding:0 3px;border-radius:3px;font-weight:700}
+/* Chat */
+.chat{max-width:760px;margin:0 auto}
+.msg{border-radius:14px;padding:12px 16px;margin:10px 0;max-width:88%}
+.msg.user{background:var(--brand2);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.msg.ai{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.ai .who{font-size:12px;color:var(--mut);font-weight:700;margin-bottom:4px}
+.typing{color:var(--mut);font-style:italic}
+.big{font-size:44px;font-weight:800;color:var(--brand);line-height:1}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-size:30px;margin-top:2px}
+.kpi small{color:var(--mut)}
+.pillar{border-top:4px solid var(--c1)}
+.pillar .ic{font-size:26px}
+.pillar h4{margin:6px 0 4px;font-size:16px}
+.pillar p{margin:0;color:var(--mut);font-size:14px}
+.quote{background:var(--brand2);color:#fff;border-radius:14px;padding:18px 22px;font-size:18px;line-height:1.45}
+.quote small{display:block;color:#9fd3cf;font-size:12px;letter-spacing:.06em;margin-bottom:6px}
+/* avant/après */
+.seg{display:inline-flex;background:#e5eff2;border-radius:10px;padding:3px;margin-bottom:14px}
+.seg button{background:transparent;color:var(--ink);border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
+.seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:700;color:var(--brand2)}
+.page{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff;min-height:420px}
+.page .crumb{font-size:12px;color:var(--mut)}
+.page h4{font-size:20px;margin:6px 0}
+.page .tag{color:var(--mut);font-size:13px}
+.page table{width:100%;border-collapse:collapse;margin:10px 0}
+.page td{border-bottom:1px solid #edf2f4;padding:6px 8px;font-size:13.5px}
+.page td:first-child{color:var(--mut);width:42%}
+.page .sum{background:var(--soft);border-left:4px solid var(--c1);padding:10px 12px;border-radius:6px;font-size:14px}
+.page details{border-bottom:1px solid #edf2f4;padding:7px 0;font-size:14px}
+.page summary{cursor:pointer;font-weight:600}
+.vague{color:#475467;font-size:15px}
+.check{list-style:none;padding:0;margin:0}
+.check li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #edf2f4;font-size:14px}
+.check li .s{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;background:var(--redbg);color:var(--red)}
+.check li.ok .s{background:var(--okbg);color:var(--ok)}
+.score{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.ring{width:84px;height:84px;flex:none}
+.ainote{margin-top:12px}
+/* FAQ */
+select{font:inherit;padding:9px 10px;border:1px solid #c5d5db;border-radius:8px;background:#fff}
+pre{background:#12202a;color:#d8f3ec;font-size:12.3px;padding:12px 14px;border-radius:10px;overflow:auto;max-height:430px;margin:0}
+.faq details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff}
+.faq summary{cursor:pointer;font-weight:700}
+.faq p{margin:8px 0 2px}
+/* sources */
+.src{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+.src h4{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.src ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:#344a58}
+.src .who{font-size:12px;color:var(--mut);margin-top:8px}
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:6px 0 16px;position:relative}
+@media(max-width:900px){.road{grid-template-columns:1fr 1fr}}
+.phase{cursor:pointer;padding:14px 14px 12px;border:1px solid var(--line);background:#fff;margin:-1px 0 0 -1px}
+.phase:first-child{border-radius:12px 0 0 12px}.phase:last-child{border-radius:0 12px 12px 0}
+.phase .m{font-size:12px;color:var(--mut);font-weight:700}
+.phase .t{font-weight:800;font-size:16px}
+.phase .bar{height:6px;border-radius:3px;background:#e5eff2;margin-top:8px;overflow:hidden}
+.phase .bar i{display:block;height:6px;background:var(--c1)}
+.phase.on{background:var(--soft);border-color:var(--brand);position:relative;z-index:1}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.cols ul{margin:4px 0;padding-left:18px;font-size:14px}
+.ritual{display:flex;gap:8px;flex-wrap:wrap}
+.ritual div{flex:1;min-width:150px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;font-size:13.5px}
+.ritual b{display:block;color:var(--brand2)}
+table.k{width:100%;border-collapse:collapse}
+table.k th,table.k td{text-align:left;padding:9px 8px;border-bottom:1px solid #e1e9ed;font-size:14px}
+table.k th{color:var(--mut);font-weight:600}
+.pager{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 16px;display:flex;justify-content:center;align-items:center;gap:14px;backdrop-filter:blur(6px)}
+.pager .pos{color:var(--mut);font-size:13.5px;min-width:120px;text-align:center}
+.muted{color:var(--mut)}
+.small{font-size:12.5px}
+</style>
+</head>
+<body>
+<header>
+<small>PROJET PERSONNEL · CHAIMAA TAHIRI</small>
+<h1>Stratégie GEO · NOVADENT</h1>
+<p>Comment faire recommander NOVADENT par ChatGPT, Perplexity, Gemini et Google IA</p>
+<nav id="nav"></nav>
+</header>
+
+<main>
+
+<!-- 1. ENJEU -->
+<section class="slide" data-title="L'enjeu">
+  <h2>Vos clients ne cherchent plus seulement sur Google</h2>
+  <p class="lead">Ils posent leur question à une IA, qui donne directement une réponse avec 2 ou 3 marques. Si NOVADENT n'y figure pas, elle n'existe pas pour ce client.</p>
+  <div class="disclaimer">Réponse d'IA <b>simulée</b>, à titre d'illustration.</div>
+  <div class="chat card" id="chat">
+    <div class="msg user">Quelle brosse à dents électrique pour mon fils de 4 ans ? Je cherche quelque chose de doux et pas trop cher.</div>
+    <div id="aiReply"></div>
+    <div style="text-align:center;margin-top:10px"><button class="btn" id="askBtn">▶ Poser la question à l'IA</button></div>
+  </div>
+  <div class="grid3" id="enjeuAfter" style="display:none">
+    <div class="kpi"><small>Ce que l'IA a cité</small><b>3 concurrents</b></div>
+    <div class="kpi"><small>NOVADENT, qui a pourtant une gamme enfant</small><b style="color:var(--red)">Absente</b></div>
+    <div class="kpi"><small>Objectif du GEO</small><b style="color:var(--c1)">Être citée, avec des infos justes</b></div>
+  </div>
+</section>
+
+<!-- 2. DIAGNOSTIC -->
+<section class="slide" data-title="Diagnostic">
+  <h2>Mesurer avant d'agir</h2>
+  <p class="lead">On pose chaque mois les 30 questions que se posent vraiment les clients à 4 assistants IA, soit 120 réponses à analyser.</p>
+  <div class="grid4">
+    <div class="kpi"><small>Questions clients</small><b>30</b><small>enfants, adultes, durable, chien, marque</small></div>
+    <div class="kpi"><small>Assistants IA testés</small><b>4</b><small>ChatGPT, Perplexity, Gemini, Google IA</small></div>
+    <div class="kpi"><small>Ce qu'on relève</small><b>4 critères</b><small>citée ? rang ? exacte ? quelles sources ?</small></div>
+    <div class="kpi"><small>Fréquence</small><b>Mensuelle</b><small>avec relecture humaine</small></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Ce que le diagnostic fait apparaître</h3>
+      <ul class="check">
+        <li><span class="s">!</span><div><b>Absences</b> : les questions où les concurrents sont cités et pas NOVADENT.</div></li>
+        <li><span class="s">!</span><div><b>Erreurs</b> : âge, prix, points de vente, confusion avec une autre entreprise du même nom.</div></li>
+        <li><span class="s">!</span><div><b>Sources</b> : les sites sur lesquels l'IA s'appuie, donc ceux où NOVADENT doit être présente.</div></li>
+        <li><span class="s">!</span><div><b>Concurrents</b> : ceux qui « gagnent » chaque type de question, et pourquoi.</div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>L'outil de mesure : GEO Radar</h3>
+      <p>J'ai construit un démonstrateur qui automatise ce test : la grille des 120 réponses, le détail de chaque réponse, la part de voix face aux concurrents et un plan d'action généré automatiquement.</p>
+      <p><a class="btn" href="GEO_Radar.html" target="_blank">Ouvrir le GEO Radar ↗</a></p>
+      <p class="muted small">En entreprise : relevé manuel ou automatisé (Make ou n8n + API des IA) vers un Google Sheet, puis un tableau de bord.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. POSITIONNEMENT -->
+<section class="slide" data-title="Positionnement">
+  <h2>Donner aux IA une histoire simple à répéter</h2>
+  <p class="lead">Une IA retient les marques qui ont une identité claire, cohérente et confirmée par d'autres sources. NOVADENT a quatre atouts nets.</p>
+  <div class="grid4">
+    <div class="card pillar"><div class="ic">🇫🇷</div><h4>Française</h4><p>Marque fondée en France. Un vrai critère de choix pour une partie des clients.</p></div>
+    <div class="card pillar"><div class="ic">👨‍👩‍👧</div><h4>Toute la famille</h4><p>Du bébé (NOVA BABY) à l'enfant (NOVA KIDS), à l'adulte (NOVA SONIC, jet dentaire)… et au chien (NOVA DOG).</p></div>
+    <div class="card pillar"><div class="ic">♻️</div><h4>Durable</h4><p>Appareils reconditionnés et pièces détachées : rare sur le marché, très « citable ».</p></div>
+    <div class="card pillar"><div class="ic">💶</div><h4>Accessible</h4><p>Une alternative aux grandes marques, présente en pharmacie, en magasin et en ligne.</p></div>
+  </div>
+  <div class="quote"><small>LA PHRASE QU'ON VEUT VOIR DANS LES RÉPONSES DES IA</small>« NOVADENT est une marque française d'hygiène bucco-dentaire pour toute la famille, du bébé au chien, accessible et durable grâce à ses appareils réparables et reconditionnés. »</div>
+  <p class="muted small" style="margin-top:10px">Cette phrase doit apparaître, avec les mêmes mots, sur le site, les fiches revendeurs, la FAQ, les communiqués et les profils de la marque. À valider avec la Direction.</p>
+</section>
+
+<!-- 4. FICHE PRODUIT -->
+<section class="slide" data-title="Fiches produits">
+  <h2>Des fiches produits lisibles par une IA</h2>
+  <p class="lead">Une IA ne lit pas une fiche comme un humain. Elle cherche des faits clairs : pour qui, quoi, combien, en quoi c'est différent.</p>
+  <div class="seg" id="baSeg"><button class="on" data-v="0">Avant</button><button data-v="1">Après optimisation GEO</button></div>
+  <div class="grid2">
+    <div class="page" id="ficheView"></div>
+    <div class="card" style="margin:0">
+      <div class="score"><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#e5eff2" stroke-width="3.2"/><circle id="ringArc" cx="18" cy="18" r="15.9" fill="none" stroke="#0f9d76" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0 100" transform="rotate(-90 18 18)" style="transition:stroke-dasharray .6s"/><text id="ringTxt" x="18" y="21" text-anchor="middle" style="font:800 9px system-ui;fill:#12384b">0</text></svg>
+      <div><b style="font-size:17px">Score de lisibilité IA</b><div class="muted small">Grille de 6 critères, évaluée pour chaque fiche produit</div></div></div>
+      <ul class="check" id="ficheCheck"></ul>
+      <div class="ainote" id="ficheAI"></div>
+    </div>
+  </div>
+  <p class="muted small">Exemple de fiche « avant » <b>fictif</b>. Les valeurs marquées <span class="tbd">à valider</span> sont à compléter avec l'équipe produit : on ne publie que des informations vérifiées.</p>
+</section>
+
+<!-- 5. FAQ + SCHEMA -->
+<section class="slide" data-title="FAQ & données structurées">
+  <h2>Répondre aux questions et baliser les réponses</h2>
+  <p class="lead">Une FAQ claire par produit, plus un balisage schema.org invisible pour le client mais lu par Google et les IA.</p>
+  <p><label>Produit : <select id="prodSel"></select></label></p>
+  <div class="grid2">
+    <div class="card faq" style="margin:0"><h3 style="margin-top:0">FAQ proposée (brouillon à valider)</h3><div id="faqList"></div></div>
+    <div class="card" style="margin:0"><h3 style="margin-top:0;display:flex;justify-content:space-between;align-items:center">Balisage schema.org généré <button class="btn sec" id="copyBtn" style="padding:5px 10px;font-size:13px">Copier</button></h3><pre id="jsonld"></pre></div>
+  </div>
+</section>
+
+<!-- 6. AUTORITÉ -->
+<section class="slide" data-title="Sources & autorité">
+  <h2>Être cité par les autres</h2>
+  <p class="lead">Les IA font davantage confiance à ce que d'autres disent d'une marque qu'à ce qu'elle dit d'elle-même. C'est le levier le plus long, mais le plus puissant.</p>
+  <div class="grid3">
+    <div class="src"><h4>Avis clients <span class="badge b-red">Priorité 1</span></h4><ul><li>Relance automatique après achat</li><li>Réponses aux avis, positifs comme négatifs</li><li>Site, Amazon, Google, revendeurs</li></ul><div class="who">Avec : e-commerce, SAV</div></div>
+    <div class="src"><h4>Professionnels de santé <span class="badge b-red">Priorité 1</span></h4><ul><li>Témoignages de dentistes et d'hygiénistes</li><li>Sites de conseil dentaire, bases pharmacie</li><li>Articles signés par l'expert NOVADENT</li></ul><div class="who">Avec : expertise scientifique</div></div>
+    <div class="src"><h4>Cohérence des fiches <span class="badge b-red">Priorité 1</span></h4><ul><li>Mêmes noms, prix et caractéristiques partout</li><li>Pharmacies, Boulanger, Amazon, Ankorstore</li><li>Google Business Profile à jour</li></ul><div class="who">Avec : e-commerce, commercial</div></div>
+    <div class="src"><h4>Presse et comparatifs <span class="badge b-warn">Priorité 2</span></h4><ul><li>Angle fort : anti-obsolescence et reconditionné</li><li>Médias parentalité, consommation, tech</li><li>Envoi de produits pour les tests</li></ul><div class="who">Avec : marketing, Direction</div></div>
+    <div class="src"><h4>Contenus experts <span class="badge b-warn">Priorité 2</span></h4><ul><li>Guides : brosse enfant, sonique ou rotative, jet dentaire, chien</li><li>Réponse directe dès les premières lignes</li><li>Auteur expert et date de mise à jour</li></ul><div class="who">Avec : marketing, expertise scientifique</div></div>
+    <div class="src"><h4>Communautés <span class="badge">Priorité 3</span></h4><ul><li>Forums parents, Reddit, groupes</li><li>Réponses transparentes de l'équipe</li><li><b>Jamais</b> de faux avis</li></ul><div class="who">Avec : marketing, SAV</div></div>
+  </div>
+</section>
+
+<!-- 7. FEUILLE DE ROUTE -->
+<section class="slide" data-title="Feuille de route">
+  <h2>Une feuille de route sur 12 mois</h2>
+  <p class="lead">Un chantier à la fois, des résultats mesurés à chaque étape. Clique sur une phase.</p>
+  <div class="road" id="road"></div>
+  <div class="card" id="phaseDetail"></div>
+  <p class="muted small">Proposition, à ajuster avec la Direction selon les priorités et les moyens.</p>
+</section>
+
+<!-- 8. MESURE -->
+<section class="slide" data-title="Mesure">
+  <h2>Mesurer, ajuster, garder l'humain dans la boucle</h2>
+  <p class="lead">La stratégie GEO n'est pas un projet ponctuel, c'est un rituel mensuel.</p>
+  <div class="grid2">
+    <div class="card" style="margin:0">
+      <h3 style="margin-top:0">Les indicateurs suivis</h3>
+      <table class="k">
+        <tr><th>Indicateur</th><th>Question à laquelle il répond</th></tr>
+        <tr><td><b>Taux de présence</b></td><td>L'IA cite-t-elle NOVADENT ?</td></tr>
+        <tr><td><b>Rang</b></td><td>En quelle position ?</td></tr>
+        <tr><td><b>Exactitude</b></td><td>Ce qu'elle dit est-il juste ?</td></tr>
+        <tr><td><b>Part de voix</b></td><td>Face aux concurrents ?</td></tr>
+        <tr><td><b>Sources</b></td><td>Sur quelles pages s'appuie-t-elle ?</td></tr>
+        <tr><td><b>Trafic IA</b></td><td>Combien de visites viennent des IA (Google Analytics) ?</td></tr>
+      </table>
+    </div>
+    <div class="card" style="margin:0">
+      <h3 style="margin-top:0">Le rituel mensuel</h3>
+      <div class="ritual">
+        <div><b>Semaine 1</b>Test des 30 questions et tableau de bord</div>
+        <div><b>Semaine 2</b>Analyse et priorités avec la Direction</div>
+        <div><b>Semaines 3–4</b>Production : contenus, fiches, corrections</div>
+      </div>
+      <h3>Garde-fous</h3>
+      <ul class="check">
+        <li class="ok"><span class="s">✓</span><div>Toute affirmation santé est <b>validée par l'expertise scientifique</b></div></li>
+        <li class="ok"><span class="s">✓</span><div>Pas de faux avis, pas de contenu trompeur</div></li>
+        <li class="ok"><span class="s">✓</span><div>Une relecture humaine avant toute publication</div></li>
+        <li class="ok"><span class="s">✓</span><div>Le suivi est documenté et peut être repris par l'équipe</div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="quote" style="margin-top:16px"><small>EN RÉSUMÉ</small>Mesurer où NOVADENT apparaît, clarifier ce qu'elle est, publier les bonnes informations aux bons endroits, faire parler les autres d'elle, puis mesurer à nouveau, chaque mois.</div>
+</section>
+
+</main>
+
+<div class="pager"><button class="btn sec" id="prev">← Précédent</button><span class="pos" id="pos"></span><button class="btn" id="next">Suivant →</button></div>
+
+<script>
+/* Navigation */
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+const nav=document.getElementById('nav');
+nav.innerHTML=slides.map((s,i)=>`<button data-i="${i}"><span class="n">${i+1}</span>${s.dataset.title}</button>`).join('');
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle('on',k===cur));
+ nav.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===cur));
+ nav.querySelectorAll('button')[cur].scrollIntoView({block:'nearest',inline:'nearest'});
+ document.getElementById('pos').textContent=`Étape ${cur+1} / ${slides.length}`;
+ document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===slides.length-1;
+ window.scrollTo({top:0});
+ try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+}
+nav.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+
+/* 1. Chat */
+document.getElementById('askBtn').onclick=function(){
+ this.parentElement.style.display='none';
+ const r=document.getElementById('aiReply');
+ r.innerHTML='<div class="msg ai"><div class="who">Assistant IA</div><span class="typing">en train d\'écrire…</span></div>';
+ const txt="À 4 ans, choisissez une brosse électrique conçue pour les enfants : petite tête, poils souples, minuteur de 2 minutes et brossage accompagné par un adulte. Les modèles souvent recommandés : <b>1. Oral-B Kids</b>, <b>2. Philips Sonicare for Kids</b>, <b>3. Inava</b>. Pour un budget serré, Oral-B Kids est souvent cité comme un bon compromis.";
+ setTimeout(()=>{const el=r.querySelector('.msg');el.innerHTML='<div class="who">Assistant IA · réponse simulée</div><span id="tw"></span>';
+  const tw=document.getElementById('tw');const plain=txt;let i=0;
+  const step=()=>{i=Math.min(plain.length,i+4);let s=plain.slice(0,i);if((s.match(/<b>/g)||[]).length>(s.match(/<\/b>/g)||[]).length)s+='</b>';
+   if(s.lastIndexOf('<')>s.lastIndexOf('>'))s=s.slice(0,s.lastIndexOf('<'));tw.innerHTML=s;
+   if(i<plain.length)setTimeout(step,18);else document.getElementById('enjeuAfter').style.display='grid'};step()},900);
+};
+
+/* 4. Fiche avant/après */
+const CRIT=[
+ ["Résumé factuel en haut de page","Pour qui, ce que fait le produit, ce qui le distingue, en 3 lignes"],
+ ["Âge ou profil conseillé explicite","L'IA peut répondre à « à partir de quel âge ? »"],
+ ["Tableau de caractéristiques","Modes, autonomie, têtes, recharge, garantie"],
+ ["Mini-FAQ produit","Les vraies questions remontées par le SAV"],
+ ["Balisage schema.org Product + FAQPage","Lu par Google et par les IA"],
+ ["Mêmes informations chez les revendeurs","Pharmacies, Boulanger, Amazon : aucune contradiction"]
+];
+const FICHE=[
+ `<div class="crumb">Accueil › Enfants</div><h4>NOVA KIDS</h4><div class="tag">La brosse qui fait sourire les petits ✨</div>
+  <p class="vague">Offrez à vos enfants une expérience de brossage unique et ludique ! Grâce à notre technologie innovante, le brossage devient un vrai moment de plaisir. Design coloré, douceur incomparable… Les enfants l'adorent et les parents aussi !</p>
+  <p class="vague">Disponible en plusieurs couleurs. Livraison rapide.</p>
+  <p style="margin-top:20px"><button class="btn" disabled>Ajouter au panier</button></p>`,
+ `<div class="crumb">Accueil › Enfants › Brosses électriques</div><h4>NOVA KIDS · brosse à dents électrique pour enfant</h4>
+  <div class="sum"><b>En bref :</b> brosse à dents électrique conçue pour les enfants de <span class="tbd">âge à valider</span>, avec tête adaptée et poils souples. Marque française NOVADENT, appareil réparable (pièces détachées disponibles).</div>
+  <table>
+   <tr><td>Âge conseillé</td><td><span class="tbd">à valider</span></td></tr>
+   <tr><td>Type</td><td>Brosse électrique enfant</td></tr>
+   <tr><td>Minuteur</td><td><span class="tbd">à valider</span></td></tr>
+   <tr><td>Autonomie / recharge</td><td><span class="tbd">à valider</span></td></tr>
+   <tr><td>Têtes de rechange</td><td>Disponibles · <span class="tbd">fréquence conseillée</span></td></tr>
+   <tr><td>Garantie</td><td><span class="tbd">à valider</span></td></tr>
+   <tr><td>Où l'acheter</td><td>Site officiel, pharmacies, magasins partenaires</td></tr>
+  </table>
+  <details><summary>À partir de quel âge utiliser NOVA KIDS ?</summary><p class="muted">Réponse validée par l'expert…</p></details>
+  <details><summary>Comment habituer mon enfant au brossage électrique ?</summary><p class="muted">Réponse validée par l'expert…</p></details>
+  <details><summary>Tous les combien changer la tête ?</summary><p class="muted">Réponse validée par l'expert…</p></details>
+  <p class="muted small">Rédigé avec l'expertise scientifique NOVADENT · mis à jour le <span class="tbd">date</span></p>`
+];
+function renderFiche(v){
+ document.getElementById('ficheView').innerHTML=FICHE[v];
+ const okCount=v?6:0;
+ document.getElementById('ficheCheck').innerHTML=CRIT.map((c,i)=>`<li class="${i<okCount?'ok':''}"><span class="s">${i<okCount?'✓':'✕'}</span><div><b>${c[0]}</b><div class="muted small">${c[1]}</div></div></li>`).join('');
+ const sc=v?92:18;
+ document.getElementById('ringArc').setAttribute('stroke-dasharray',`${sc} 100`);
+ document.getElementById('ringArc').setAttribute('stroke',v?'#0f9d76':'#b42318');
+ document.getElementById('ringTxt').textContent=sc;
+ document.getElementById('ficheAI').innerHTML=v
+  ?'<div class="disclaimer" style="background:var(--okbg);border-color:#9ee0bd;color:var(--ok);margin:0"><b>Ce que l\'IA peut maintenant répondre :</b> « <mark>NOVA KIDS de NOVADENT</mark> est une brosse électrique pour enfants, d\'une marque française, avec poils souples et pièces détachées disponibles. »</div>'
+  :'<div class="disclaimer" style="margin:0"><b>Ce que l\'IA comprend :</b> « une brosse pour enfant, colorée ». Aucun âge, aucune caractéristique, rien qui la distingue : elle ne peut pas la recommander face à une marque mieux documentée.</div>';
+}
+document.querySelectorAll('#baSeg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#baSeg button').forEach(x=>x.classList.toggle('on',x===b));renderFiche(+b.dataset.v)});
+renderFiche(0);
+
+/* 5. FAQ + JSON-LD */
+const PROD={
+ novababy:{name:"NOVA BABY",full:"NOVADENT NOVA BABY – brossette dentaire pour bébé",desc:"Brossette dentaire pour les premières dents de bébé.",aud:"Bébés de 0 à 3 ans",
+  faq:[["À partir de quand brosser les dents de bébé ?","Dès la première dent. [Réponse détaillée à valider par l'expertise scientifique]"],["Comment utiliser la brossette NOVA BABY ?","[Mode d'emploi à valider]"],["Comment nettoyer et ranger la brossette ?","[À valider]"],["Quand passer à une brosse enfant ?","[À valider avec l'expert ; renvoi vers NOVA KIDS]"]]},
+ novakids:{name:"NOVA KIDS",full:"NOVADENT NOVA KIDS – brosse à dents électrique pour enfant",desc:"Brosse à dents électrique conçue pour les enfants, avec tête adaptée et poils souples.",aud:"Enfants [âge à valider]",
+  faq:[["À partir de quel âge utiliser NOVA KIDS ?","[Âge à valider avec l'équipe produit]"],["Comment habituer mon enfant au brossage électrique ?","[Conseils à valider par l'expert]"],["Tous les combien changer la tête de NOVA KIDS ?","[Fréquence à valider]"],["Où acheter des têtes de rechange ?","Sur le site officiel NOVADENT et chez les revendeurs partenaires. [Liste à valider]"]]},
+ novasonic:{name:"NOVA SONIC",full:"NOVADENT NOVA SONIC – brosse à dents électrique sonique",desc:"Brosse à dents sonique pour adulte, livrée avec une tête souple et une tête ultra-souple.",aud:"Adultes",
+  faq:[["NOVA SONIC convient-elle aux gencives sensibles ?","Elle est livrée avec une tête ultra-souple. [Formulation santé à valider par l'expert]"],["Quelle différence entre brosse sonique et rotative ?","[Réponse pédagogique à valider]"],["Quelle est l'autonomie de NOVA SONIC ?","[À valider]"],["NOVA SONIC est-elle réparable ?","Des pièces détachées sont proposées par NOVADENT. [Conditions à préciser]"]]},
+ jet:{name:"Jet dentaire",full:"NOVADENT – jet dentaire (hydropulseur)",desc:"Jet dentaire pour compléter le brossage et nettoyer entre les dents.",aud:"Adultes et adolescents [à valider]",
+  faq:[["Un jet dentaire remplace-t-il le fil dentaire ?","[Réponse à valider par l'expert]"],["Quelle fréquence d'utilisation ?","[À valider]"],["Convient-il aux appareils orthodontiques ?","[À valider]"],["Peut-on le partager en famille ?","[Canules individuelles : à valider]"]]},
+ novadog:{name:"NOVA DOG",full:"NOVADENT NOVA DOG – brosse à dents pour chien",desc:"Brosse à dents conçue pour l'hygiène dentaire du chien.",aud:"Chiens [tailles à valider]",
+  faq:[["Comment habituer mon chien au brossage ?","[Étapes à valider avec un vétérinaire]"],["À quelle fréquence brosser les dents de son chien ?","[À valider]"],["Quel dentifrice utiliser ?","Un dentifrice vétérinaire, jamais un dentifrice humain. [À valider]"],["NOVA DOG convient-elle aux petits chiens ?","[À valider]"]]}
+};
+const sel=document.getElementById('prodSel');
+sel.innerHTML=Object.entries(PROD).map(([k,p])=>`<option value="${k}">${p.name}</option>`).join('');
+function renderFaq(){
+ const p=PROD[sel.value];
+ document.getElementById('faqList').innerHTML=p.faq.map(([q,a],i)=>`<details ${i===0?'open':''}><summary>${q}</summary><p>${a.replace(/\[(.*?)\]/g,'<span class="tbd">$1</span>')}</p></details>`).join('')+'<p class="muted small">Questions issues du SAV et du diagnostic GEO ; réponses validées avant publication.</p>';
+ const ld=[{"@context":"https://schema.org","@type":"Product","name":p.full,"brand":{"@type":"Brand","name":"NOVADENT"},"description":p.desc,
+   "audience":{"@type":"PeopleAudience","audienceType":p.aud},"offers":{"@type":"Offer","price":"[prix]","priceCurrency":"EUR","availability":"https://schema.org/InStock"}},
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":p.faq.map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))}];
+ document.getElementById('jsonld').textContent='<script type="application/ld+json">\n'+JSON.stringify(ld,null,2)+'\n<\/script>';
+}
+sel.onchange=renderFaq;renderFaq();
+document.getElementById('copyBtn').onclick=function(){const t=document.getElementById('jsonld').textContent;
+ const done=()=>{this.textContent='Copié ✓';setTimeout(()=>this.textContent='Copier',1500)};
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>{});else done();};
+
+/* 7. Feuille de route */
+const PH=[
+ {m:"Mois 1–2",t:"Diagnostic",p:15,obj:"Savoir précisément où en est NOVADENT dans les réponses des IA.",act:["Valider les 30 questions avec le marketing et le SAV","Premier test complet sur les 4 IA","Inventaire des fiches et des sources","Analyse de 4 concurrents"],liv:["Note de départ (présence, erreurs, part de voix)","Liste des erreurs à corriger","Priorités validées par la Direction"]},
+ {m:"Mois 2–4",t:"Bases",p:40,obj:"Des informations justes et identiques partout.",act:["Résumé et tableau sur les 3 fiches phares","FAQ de marque officielle","Balisage Organization, Product, FAQPage","Harmonisation des fiches revendeurs"],liv:["Fiches produits optimisées","FAQ en ligne","Zéro contradiction sur les fiches principales"]},
+ {m:"Mois 4–8",t:"Contenus experts",p:70,obj:"Être présente sur les questions « enfant », « durable » et « chien ».",act:["6 guides conseils validés par l'expert","Documentation complète de NOVA DOG","Campagne d'avis clients automatisée"],liv:["Centre de conseils en ligne","Hausse du nombre d'avis","Progression de la présence mesurée"]},
+ {m:"Mois 6–12",t:"Autorité",p:100,obj:"Être citée par des sources tierces de confiance.",act:["Relations presse sur l'anti-obsolescence","Partenariats avec des professionnels de santé","Présence dans les comparatifs","Transmission : documentation et procédure"],liv:["Mentions presse et comparatifs","Tableau de bord mensuel durable","Stratégie reprise en main par l'équipe"]}
+];
+let ph=0;
+function renderRoad(){
+ document.getElementById('road').innerHTML=PH.map((p,i)=>`<div class="phase ${i===ph?'on':''}" data-i="${i}"><div class="m">${p.m}</div><div class="t">${p.t}</div><div class="bar"><i style="width:${p.p}%"></i></div></div>`).join('');
+ document.querySelectorAll('.phase').forEach(d=>d.onclick=()=>{ph=+d.dataset.i;renderRoad()});
+ const p=PH[ph];
+ document.getElementById('phaseDetail').innerHTML=`<h3 style="margin-top:0">${p.m} · ${p.t}</h3><p style="font-size:16px;margin:0 0 10px"><b>Objectif :</b> ${p.obj}</p>
+  <div class="cols"><div><b>Actions</b><ul>${p.act.map(a=>`<li>${a}</li>`).join('')}</ul></div>
+  <div><b>Livrables</b><ul>${p.liv.map(a=>`<li>${a}</li>`).join('')}</ul></div>
+  <div><b>Mesure</b><ul><li>Test mensuel des 30 questions</li><li>Comparaison avec le mois précédent</li><li>Point avec la Direction</li></ul></div></div>`;
+}
+renderRoad();
+
+/* Démarrage */
+const h=parseInt((location.hash||'#1').slice(1));go(isNaN(h)?0:h-1);
+</script>
+</body>
+</html>
